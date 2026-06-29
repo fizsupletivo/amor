@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Darla Mara 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rosa:       #f2a7b3;
+      --rosa-claro: #fde8ec;
+      --creme:      #fdf6f0;
+      --dourado:    #c9a96e;
+      --texto:      #5a3e3e;
+      --suave:      #e8c4cb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--creme);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITÁRIOS ─── */
+    .script   { font-family: 'Dancing Script', cursive; }
+    .serif    { font-family: 'Playfair Display', serif; }
+    .destaque { color: var(--rosa); }
+
+    /* ─── SEÇÕES GERAIS ─── */
+    .scene {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ─── CENA 1 – ABERTURA ─── */
+    #cena1 {
+      background: linear-gradient(160deg, #fff5f7 0%, #fde8ec 60%, #fdf6f0 100%);
+      text-align: center;
+    }
+
+    #cena1 .browser-bar {
+      width: min(520px, 90vw);
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 40px rgba(242,167,179,.25);
+      overflow: hidden;
+    }
+
+    .browser-dots {
+      background: #f7f0f0;
+      padding: 10px 16px;
+      display: flex;
+      gap: 6px;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot:nth-child(1) { background: #ff6b6b; }
+    .dot:nth-child(2) { background: #feca57; }
+    .dot:nth-child(3) { background: #54a0ff; }
+
+    .browser-content {
+      padding: 48px 36px 56px;
+      background: linear-gradient(180deg, #fff5f7, #fde8ec);
+    }
+
+    .heart-pulse {
+      font-size: 2.8rem;
+      display: inline-block;
+      animation: heartbeat 1.4s ease-in-out infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%      { transform: scale(1.18); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.12); }
+    }
+
+    #cena1 h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--texto);
+      margin-bottom: 16px;
+    }
+
+    #cena1 p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+      color: #a0696e;
+      line-height: 1.7;
+    }
+
+    .scroll-arrow {
+      margin-top: 32px;
+      font-size: 1.6rem;
+      color: var(--rosa);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(10px); }
+    }
+
+    /* ─── CENA 2 – INTRODUÇÃO ─── */
+    #cena2 {
+      background: var(--creme);
+      text-align: center;
+    }
+
+    #cena2 p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+      line-height: 1.9;
+      max-width: 560px;
+      opacity: 0;
+    }
+
+    #cena2 p.visible {
+      animation: typeReveal 1.2s ease forwards;
+    }
+
+    @keyframes typeReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #cena2 p:nth-child(2) { animation-delay: .6s; }
+    #cena2 p:nth-child(3) { animation-delay: 1.2s; }
+
+    /* ─── CENA 3 – NOSSA HISTÓRIA ─── */
+    #cena3 {
+      background: #fff9fb;
+      flex-direction: column;
+    }
+
+    #cena3 h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .carousel-wrapper {
+      width: min(720px, 90vw);
+      overflow: hidden;
+      position: relative;
+      border-radius: 4px;
+      margin: 32px auto;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 18px;
+      transition: transform .7s ease;
+    }
+
+    .polaroid {
+      flex: 0 0 calc(33.33% - 12px);
+      background: #fff;
+      padding: 12px 12px 36px;
+      box-shadow: 0 4px 18px rgba(90,62,62,.12);
+      border-radius: 2px;
+      transform: rotate(var(--rot, 0deg));
+      transition: transform .3s;
+    }
+
+    .polaroid:hover { transform: rotate(0deg) scale(1.04); }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .carousel-controls button {
+      background: var(--rosa-claro);
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--rosa);
+      transition: background .2s;
+    }
+
+    .carousel-controls button:hover { background: var(--suave); }
+
+    #cena3 .caption {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      text-align: center;
+      color: #a0696e;
+      margin-top: 4px;
+    }
+
+    /* ─── CENA 4 – O QUE EU SINTO ─── */
+    #cena4 {
+      background: linear-gradient(135deg, #fde8ec 0%, #fff5f7 100%);
+      text-align: center;
+    }
+
+    #cena4 .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 500px;
+      box-shadow: 0 8px 32px rgba(242,167,179,.2);
+    }
+
+    .word-reveal p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      line-height: 2;
+      opacity: 0;
+    }
+
+    .word-reveal p.visible {
+      animation: fadeUp .7s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .word-reveal p:nth-child(1) { animation-delay: .1s; }
+    .word-reveal p:nth-child(2) { animation-delay: .5s; }
+    .word-reveal p:nth-child(3) { animation-delay: .9s; }
+    .word-reveal p:nth-child(4) { animation-delay: 1.3s; }
+
+    .feliz {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--rosa);
+      margin-top: 18px;
+      opacity: 0;
+    }
+
+    .feliz.visible {
+      animation: fadeUp .8s 1.8s ease forwards;
+    }
+
+    /* ─── CENA 5 – QUALIDADES ─── */
+    #cena5 {
+      background: var(--creme);
+      text-align: center;
+    }
+
+    #cena5 h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      margin-bottom: 40px;
+    }
+
+    .qualities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 520px;
+    }
+
+    .quality-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: scale(.8);
+    }
+
+    .quality-item.visible {
+      animation: popIn .5s ease forwards;
+    }
+
+    @keyframes popIn {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .quality-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--rosa-claro);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .quality-item span {
+      font-family: 'Lato', sans-serif;
+      font-size: .9rem;
+      color: #a0696e;
+    }
+
+    /* ─── CENA 6 – O QUE NÓS SOMOS ─── */
+    #cena6 {
+      background: #fff9fb;
+      text-align: center;
+      position: relative;
+    }
+
+    #cena6 p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+      line-height: 2;
+      max-width: 480px;
+    }
+
+    .tagline {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--rosa);
+      margin: 20px 0;
+    }
+
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 1rem;
+      opacity: .4;
+      animation: float var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); opacity: .4; }
+      50%      { transform: translateY(-30px) rotate(15deg); opacity: .7; }
+    }
+
+    /* ─── CENA 7 – MOMENTOS QUE FICAM ─── */
+    #cena7 {
+      background: linear-gradient(160deg, #fde8ec, #fff5f7 70%);
+      gap: 40px;
+    }
+
+    #cena7 .intro {
+      max-width: 340px;
+      text-align: center;
+    }
+
+    #cena7 .intro p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      line-height: 1.8;
+    }
+
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 100px);
+      gap: 6px;
+      width: min(340px, 88vw);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .mosaic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .mosaic img:hover { transform: scale(1.08); }
+
+    /* layout especial do mosaico */
+    .mosaic img:nth-child(1) {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
+    .mosaic img:nth-child(2) {
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+    .mosaic img:nth-child(5) {
+      grid-column: 2 / 4;
+      grid-row: 3;
+    }
+
+    @media (min-width: 700px) {
+      #cena7 { flex-direction: row; justify-content: center; gap: 60px; }
+      #cena7 .intro { text-align: left; }
+    }
+
+    /* ─── CENA 8 – O QUE EU DESEJO ─── */
+    #cena8 {
+      background: var(--creme);
+      text-align: center;
+    }
+
+    #cena8 .card {
+      max-width: 500px;
+      padding: 48px 40px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(242,167,179,.15);
+    }
+
+    #cena8 p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      line-height: 2;
+    }
+
+    .escrita {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--rosa);
+      margin-top: 20px;
+      display: inline-block;
+      border-right: 2px solid var(--rosa);
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+    }
+
+    .escrita.visible {
+      animation: typing 1.5s steps(28) 0.3s forwards,
+                 blink .7s step-end 1.8s 3;
+    }
+
+    @keyframes typing  { to { width: 100%; } }
+    @keyframes blink   { 50% { border-color: transparent; } }
+
+    /* ─── CENA 9 – VOCÊ É MEU LUGAR ─── */
+    #cena9 {
+      background: linear-gradient(160deg, #fff5f7, #fde8ec);
+      text-align: center;
+    }
+
+    #cena9 p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+      line-height: 2.1;
+    }
+
+    .big-heart {
+      font-size: clamp(5rem, 14vw, 9rem);
+      display: inline-block;
+      animation: bigHeartbeat 1.6s ease-in-out infinite;
+      margin: 24px 0;
+      filter: drop-shadow(0 0 18px rgba(242,167,179,.5));
+    }
+
+    @keyframes bigHeartbeat {
+      0%,100% { transform: scale(1); }
+      15%      { transform: scale(1.12); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.07); }
+    }
+
+    /* ─── CENA 10 – PROMESSA ─── */
+    #cena10 {
+      background: #fff9fb;
+      text-align: center;
+    }
+
+    #cena10 .card {
+      max-width: 520px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 52px 40px;
+      box-shadow: 0 8px 32px rgba(242,167,179,.18);
+    }
+
+    #cena10 p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      line-height: 2;
+    }
+
+    .sempre {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--rosa);
+      margin-top: 20px;
+    }
+
+    /* ─── CENA 11 – DECLARAÇÃO FINAL ─── */
+    #cena11 {
+      background: linear-gradient(160deg, #fde8ec, #fff5f7 70%);
+      text-align: center;
+    }
+
+    #cena11 p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+      line-height: 2;
+      max-width: 520px;
+    }
+
+    .te-amo {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: var(--rosa);
+      margin-top: 20px;
+    }
+
+    /* ─── CENA 12 – ASSINATURA ─── */
+    #cena12 {
+      background: var(--creme);
+      text-align: center;
+    }
+
+    #cena12 p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      line-height: 2;
+      color: #7a5555;
+    }
+
+    .assinatura {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      color: var(--texto);
+      margin-top: 20px;
+      display: inline-block;
+      opacity: 0;
+    }
+
+    .assinatura.visible {
+      animation: signIn 1.2s ease .3s forwards;
+    }
+
+    @keyframes signIn {
+      from { opacity: 0; transform: scale(.7) rotate(-3deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .coracao-final {
+      font-size: 2rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+      display: inline-block;
+      margin-left: 8px;
+    }
+
+    /* ─── HEADER SECTION LABEL ─── */
+    .scene-label {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #c9a0a6;
+      font-family: 'Lato', sans-serif;
+    }
+
+    /* ─── RESPONSIVO ─── */
+    @media (max-width: 600px) {
+      .mosaic { grid-template-rows: repeat(3, 80px); }
+      .qualities-grid { gap: 18px; }
+      .quality-icon { width: 52px; height: 52px; font-size: 1.4rem; }
+      #cena7 .intro p { font-size: 1rem; }
+    }
+
+    /* ─── SCROLL REVEAL GENÉRICO ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <style>
+    #music-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--rosa);
+      box-shadow: 0 4px 18px rgba(242,167,179,.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    #music-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 24px rgba(242,167,179,.5);
+    }
+    #music-btn.playing { background: var(--rosa-claro); }
+  </style>
+</head>
+<body>
+
+<!-- Coloque sua música na pasta com o nome: musica.mp3 -->
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+<button id="music-btn" title="Música">🎵</button>
+
+<!-- ══════════════ CENA 1 – ABERTURA ══════════════ -->
+<section class="scene" id="cena1">
+  <div class="browser-bar">
+    <div class="browser-dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="browser-content">
+      <div class="heart-pulse">🤍</div>
+      <h1>Darla Mara,</h1>
+      <p>existem palavras que meu coração<br>insiste em guardar só para você.</p>
+      <div class="scroll-arrow">⌄</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CENA 2 – INTRODUÇÃO ══════════════ -->
+<section class="scene" id="cena2">
+  <span class="scene-label">Introdução</span>
+  <p>Eu sempre soube que você era especial...</p>
+  <p>mas com o tempo, eu percebi que você é muito mais do que eu sonhei um dia pra mim.</p>
+  <p class="destaque serif" style="font-style:italic;">Você superou todos os meus sonhos.</p>
+</section>
+
+<!-- ══════════════ CENA 3 – NOSSA HISTÓRIA ══════════════ -->
+<section class="scene" id="cena3">
+  <span class="scene-label">Nossa História</span>
+  <h2>Nossa história <span style="color:var(--rosa)">♡</span></h2>
+
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Coloque suas fotos na pasta images/ com os nomes abaixo -->
+      <div class="polaroid" style="--rot:-2deg"><img src="images/foto1.jpeg" alt="Momento especial 1"></div>
+      <div class="polaroid" style="--rot:1.5deg"><img src="images/foto2.jpeg" alt="Momento especial 2"></div>
+      <div class="polaroid" style="--rot:-1deg"><img src="images/foto3.jpeg" alt="Momento especial 3"></div>
+      <div class="polaroid" style="--rot:2deg"><img src="images/foto4.jpeg" alt="Momento especial 4"></div>
+      <div class="polaroid" style="--rot:-1.5deg"><img src="images/foto5.jpeg" alt="Momento especial 5"></div>
+      <div class="polaroid" style="--rot:.5deg"><img src="images/foto6.jpeg" alt="Momento especial 6"></div>
+    </div>
+  </div>
+
+  <div class="carousel-controls">
+    <button onclick="moveCarousel(-1)">&#8592;</button>
+    <button onclick="moveCarousel(1)">&#8594;</button>
+  </div>
+
+  <p class="caption">Cada momento ao seu lado ficou guardado aqui dentro.</p>
+</section>
+
+<!-- ══════════════ CENA 4 – O QUE EU SINTO ══════════════ -->
+<section class="scene" id="cena4">
+  <span class="scene-label">O Que Eu Sinto</span>
+  <div class="card">
+    <div class="word-reveal">
+      <p>Você me faz querer ser</p>
+      <p>uma versão melhor de mim.</p>
+      <p>Você me acalma, me faz rir,</p>
+      <p>me entende como ninguém.</p>
+    </div>
+    <p class="feliz">Você me faz feliz. 🤍</p>
+  </div>
+</section>
+
+<!-- ══════════════ CENA 5 – QUALIDADES ══════════════ -->
+<section class="scene" id="cena5">
+  <span class="scene-label">Qualidades</span>
+  <h2>Coisas que eu admiro em você</h2>
+  <div class="qualities-grid">
+    <div class="quality-item"><div class="quality-icon">🤍</div><span>Seu coração</span></div>
+    <div class="quality-item"><div class="quality-icon">😊</div><span>Seu sorriso</span></div>
+    <div class="quality-item"><div class="quality-icon">✨</div><span>Sua luz</span></div>
+    <div class="quality-item"><div class="quality-icon">🧠</div><span>Sua mente</span></div>
+    <div class="quality-item"><div class="quality-icon">🤝</div><span>Seu cuidado</span></div>
+    <div class="quality-item"><div class="quality-icon">⭐</div><span>Você, por inteira</span></div>
+  </div>
+</section>
+
+<!-- ══════════════ CENA 6 – O QUE NÓS SOMOS ══════════════ -->
+<section class="scene" id="cena6">
+  <span class="scene-label">O Que Nós Somos</span>
+  <div class="particles" id="particles"></div>
+  <p class="reveal">Com você, eu sou eu.</p>
+  <p class="reveal">E ao mesmo tempo, sou a minha melhor versão.</p>
+  <p class="tagline reveal">A gente combina. A gente faz sentido.</p>
+  <div class="reveal" style="font-size:3rem;margin-top:10px;">🤍</div>
+</section>
+
+<!-- ══════════════ CENA 7 – MOMENTOS QUE FICAM ══════════════ -->
+<section class="scene" id="cena7">
+  <span class="scene-label">Momentos Que Ficam</span>
+  <div class="intro reveal">
+    <p>Foram tantos momentos incríveis...</p>
+    <p style="margin-top:16px">E eu quero muitos mais pela frente.</p>
+    <div style="margin-top:20px;font-size:1.8rem">🤍</div>
+  </div>
+  <div class="mosaic reveal">
+    <!-- Coloque suas fotos em images/ -->
+    <img src="images/foto7.jpeg"  alt="Memória 1">
+    <img src="images/foto8.jpeg"  alt="Memória 2">
+    <img src="images/foto9.jpeg"  alt="Memória 3">
+    <img src="images/foto10.jpeg" alt="Memória 4">
+    <img src="images/foto11.jpeg" alt="Memória 5">
+    <img src="images/foto12.jpeg" alt="Memória 6">
+    <img src="images/foto13.jpeg" alt="Memória 7">
+    <img src="images/foto14.jpeg" alt="Memória 8">
+    <img src="images/foto15.jpeg" alt="Memória 9">
+  </div>
+</section>
+
+<!-- ══════════════ CENA 8 – O QUE EU DESEJO ══════════════ -->
+<section class="scene" id="cena8">
+  <span class="scene-label">O Que Eu Desejo</span>
+  <div class="card">
+    <p>Eu desejo continuar escolhendo você.<br>Todos os dias, em cada detalhe,<br>em cada plano, em cada sonho.</p>
+    <div><span class="escrita">Eu quero tudo isso com você.</span></div>
+  </div>
+</section>
+
+<!-- ══════════════ CENA 9 – VOCÊ É MEU LUGAR ══════════════ -->
+<section class="scene" id="cena9">
+  <span class="scene-label">Você É Meu Lugar</span>
+  <p class="reveal">Você é meu lugar favorito no mundo.</p>
+  <p class="reveal">Meu abrigo. Minha paz.</p>
+  <p class="reveal serif" style="font-style:italic">Meu amor.</p>
+  <div class="big-heart">🩷</div>
+</section>
+
+<!-- ══════════════ CENA 10 – PROMESSA ══════════════ -->
+<section class="scene" id="cena10">
+  <span class="scene-label">Promessa</span>
+  <div class="card reveal">
+    <p>Eu prometo te apoiar, te respeitar,<br>te cuidar e estar com você<br>em todas as versões da vida.</p>
+    <p class="sempre">Hoje e sempre. 🤍</p>
+  </div>
+</section>
+
+<!-- ══════════════ CENA 11 – DECLARAÇÃO FINAL ══════════════ -->
+<section class="scene" id="cena11">
+  <span class="scene-label">Declaração Final</span>
+  <p class="reveal">Darla Mara,</p>
+  <p class="reveal">se você me permite sonhar com você,<br>eu quero continuar vivendo<br>cada capítulo dessa história.</p>
+  <p class="te-amo reveal">Eu te amo mais do que<br>palavras podem dizer.</p>
+  <div class="reveal" style="font-size:2rem;margin-top:16px">🤍</div>
+</section>
+
+<!-- ══════════════ CENA 12 – ASSINATURA ══════════════ -->
+<section class="scene" id="cena12">
+  <span class="scene-label">Feito com amor</span>
+  <p>Feito com todo meu amor,<br>para a mulher da minha vida.</p>
+  <div>
+    <span class="assinatura" id="assinatura">Ass: Pedro</span>
+    <span class="coracao-final">🤍</span>
+  </div>
+</section>
+
+<script>
+  /* ─── CAROUSEL ─── */
+  let carouselIndex = 0;
+  const track = document.getElementById('carouselTrack');
+
+  function moveCarousel(dir) {
+    const items = track.querySelectorAll('.polaroid');
+    const visible = window.innerWidth < 600 ? 1 : 3;
+    const max = items.length - visible;
+    carouselIndex = Math.max(0, Math.min(carouselIndex + dir, max));
+    const itemW = items[0].offsetWidth + 18;
+    track.style.transform = `translateX(-${carouselIndex * itemW}px)`;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ─── CENA 2 – TEXT REVEAL ─── */
+  const scene2Observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('p').forEach((p, i) => {
+          setTimeout(() => p.classList.add('visible'), i * 600);
+        });
+        scene2Observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  scene2Observer.observe(document.getElementById('cena2'));
+
+  /* ─── CENA 4 – WORD REVEAL ─── */
+  const scene4Observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.word-reveal p, .feliz').forEach((p, i) => {
+          setTimeout(() => p.classList.add('visible'), i * 450);
+        });
+        scene4Observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.35 });
+  scene4Observer.observe(document.getElementById('cena4'));
+
+  /* ─── CENA 5 – QUALITIES POP IN ─── */
+  const scene5Observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.quality-item').forEach((item, i) => {
+          setTimeout(() => item.classList.add('visible'), i * 150);
+        });
+        scene5Observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  scene5Observer.observe(document.getElementById('cena5'));
+
+  /* ─── CENA 8 – TYPING ANIMATION ─── */
+  const scene8Observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelector('.escrita').classList.add('visible');
+        scene8Observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  scene8Observer.observe(document.getElementById('cena8'));
+
+  /* ─── CENA 12 – ASSINATURA ─── */
+  const scene12Observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.getElementById('assinatura').classList.add('visible');
+        scene12Observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  scene12Observer.observe(document.getElementById('cena12'));
+
+  /* ─── MÚSICA ─── */
+  const audio   = document.getElementById('bgMusic');
+  const btn     = document.getElementById('music-btn');
+  let started   = false;
+
+  function startMusic() {
+    if (!started) {
+      audio.play();
+      started = true;
+      btn.classList.add('playing');
+      btn.textContent = '🎶';
+    }
+  }
+
+  // Toca ao clicar em qualquer lugar da página (primeira vez)
+  document.addEventListener('click', startMusic, { once: true });
+
+  // Botão alterna play/pause
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation(); // evita disparar o listener acima duas vezes
+    if (!started) {
+      startMusic();
+      return;
+    }
+    if (audio.paused) {
+      audio.play();
+      btn.classList.add('playing');
+      btn.textContent = '🎶';
+    } else {
+      audio.pause();
+      btn.classList.remove('playing');
+      btn.textContent = '🎵';
+    }
+  });
+
+
+  const particleContainer = document.getElementById('particles');
+  const emojis = ['🌸', '✨', '🤍', '💕', '🌷', '⭐'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left   = Math.random() * 100 + '%';
+    p.style.top    = Math.random() * 100 + '%';
+    p.style.setProperty('--dur',   (5 + Math.random() * 5) + 's');
+    p.style.setProperty('--delay', (Math.random() * 4) + 's');
+    particleContainer.appendChild(p);
+  }
+</script>
+</body>
+</html>
